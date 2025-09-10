@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="branding">
+      <div>
+        <h1>Government Portal</h1>
+        <p>Digital Identity Management System</p>
+      </div>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/citizen">Citizen</a>
+      <a href="/government" class="active">Government</a>
+      <a href="/credentials">Credentials</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Government Portal</h2>
+      <p>Manage citizen digital identities and government services</p>
+    </section>
+
+    <section class="actions">
+      <div class="card">
+        <h3>🏛️ Services Management</h3>
+        <p>Manage government services and their requirements.</p>
+        <a class="button" href="/government/services">Manage Services</a>
+      </div>
+      
+      <div class="card">
+        <h3>✅ Citizen Approvals</h3>
+        <p>Review and approve citizen DID registrations and service requests.</p>
+        <a class="button" href="/government/approvals">Review Approvals</a>
+      </div>
+      
+      <div class="card">
+        <h3>📊 DID Registry</h3>
+        <p>View all registered DIDs and their status.</p>
+        <a class="button" href="/did/registry">View Registry</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>📈 System Statistics</h3>
+      <p>View system-wide statistics and information about the DID platform.</p>
+      <a class="button" href="/did/info">System Info</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <%= new Date().getFullYear() %> Government of India - Digital Identity Division</p>
+  </footer>
+</body>
+</html>

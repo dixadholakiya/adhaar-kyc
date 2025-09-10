@@ -1,0 +1,50 @@
+{
+  "name": "@indian-gov/shared-did-services",
+  "version": "1.0.0",
+  "description": "Shared modules for Indian Government DID Services - Ring-LWE crypto and IPFS/Indy storage",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "lint": "eslint **/*.js",
+    "format": "prettier --write **/*.js"
+  },
+  "dependencies": {
+    "uuid": "^9.0.1",
+    "ipfs-http-client": "^60.0.1",
+    "indy-sdk": "^1.16.0",
+    "crypto": "^1.0.1",
+    "fs": "^0.0.1-security",
+    "path": "^0.12.7"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "eslint": "^8.55.0",
+    "prettier": "^3.1.0"
+  },
+  "keywords": [
+    "government",
+    "did",
+    "identity",
+    "blockchain",
+    "ring-lwe",
+    "ipfs",
+    "hyperledger-indy",
+    "verifiable-credentials",
+    "digital-identity",
+    "cryptography"
+  ],
+  "author": "Indian Government DID Services",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gov-in/did-services"
+  },
+  "bugs": {
+    "url": "https://github.com/gov-in/did-services/issues"
+  },
+  "homepage": "https://github.com/gov-in/did-services#readme"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "indian-government-did-services",
+  "version": "1.0.0",
+  "description": "Indian Government DID Services using Hyperledger Indy and Ring-LWE Cryptography",
+  "main": "app.js",
+  "scripts": {
+    "start": "node ./bin/www",
+    "test": "mocha test/**/*.js",
+    "dev": "nodemon ./bin/www",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "dependencies": {
+    "cookie-parser": "~1.4.4",
+    "debug": "~4.3.4",
+    "ejs": "~3.1.9",
+    "express": "~4.18.2",
+    "express-session": "^1.17.3",
+    "home-dir": "^1.0.0",
+    "http-errors": "~2.0.0",
+    "json-stringify-pretty-compact": "^3.0.0",
+    "morgan": "~1.10.0",
+    "axios": "^1.6.2",
+    "uuid": "^9.0.1",
+    "session-file-store": "^1.5.0",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "chai": "^4.3.10",
+    "mocha": "^10.2.0",
+    "sinon": "^17.0.1",
+    "nodemon": "^3.0.2"
+  },
+  "keywords": [
+    "hyperledger-indy",
+    "did",
+    "verifiable-credentials",
+    "ring-lwe",
+    "quantum-resistant",
+    "indian-government",
+    "aadhaar",
+    "digital-identity",
+    "blockchain"
+  ],
+  "author": "Government of India - Digital Identity Division",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gov-india/did-services"
+  }
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Error - Indian Government DID Services</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="branding">
+      <div>
+        <h1>Digital India - DID Services</h1>
+        <p>Secure Digital Identity for Citizens</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="status-error">
+      <h2><%= message %></h2>
+      <% if (error.status) { %>
+        <p>Status: <%= error.status %></p>
+      <% } %>
+      <% if (error.stack) { %>
+        <pre><%= error.stack %></pre>
+      <% } %>
+    </div>
+    
+    <a href="/" class="button">Back to Home</a>
+  </main>
+</body>
+</html>

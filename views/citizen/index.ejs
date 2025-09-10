@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="branding">
+      <div>
+        <h1>Digital India - Citizen Portal</h1>
+        <p>Secure Digital Identity for Citizens</p>
+      </div>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/citizen" class="active">Citizen</a>
+      <a href="/government">Government</a>
+      <a href="/credentials">Credentials</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Welcome to Citizen Portal</h2>
+      <p>Create and manage your digital identity using Ring-LWE quantum-resistant cryptography</p>
+    </section>
+
+    <% if (currentDID) { %>
+    <section class="current-did">
+      <h3>Your Digital Identity</h3>
+      <p><strong>DID:</strong> <%= currentDID.did %></p>
+      <p><strong>Name:</strong> <%= currentDID.name %></p>
+    </section>
+    <% } %>
+
+    <section class="actions">
+      <div class="card">
+        <h3>🆔 Register Your DID</h3>
+        <p>Create a new Digital Identity using your Aadhaar number and personal information.</p>
+        <a class="button" href="/citizen/register">Get Started</a>
+      </div>
+      
+      <% if (currentDID) { %>
+      <div class="card">
+        <h3>👤 My Profile</h3>
+        <p>View and manage your digital identity profile.</p>
+        <a class="button" href="/citizen/profile">View Profile</a>
+      </div>
+      
+      <div class="card">
+        <h3>🏛️ Government Services</h3>
+        <p>Access digital services from the Government of India.</p>
+        <a class="button" href="/citizen/services">Browse Services</a>
+      </div>
+      <% } %>
+    </section>
+
+    <section class="card">
+      <h3>🔐 How It Works</h3>
+      <ol>
+        <li><strong>Register:</strong> Provide your Aadhaar number and personal information</li>
+        <li><strong>Generate DID:</strong> System creates quantum-resistant DID using Ring-LWE cryptography</li>
+        <li><strong>Verify:</strong> Your identity is verified and stored securely</li>
+        <li><strong>Access Services:</strong> Use your DID to access government services</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <%= new Date().getFullYear() %> Government of India - Digital Identity Division</p>
+  </footer>
+</body>
+</html>

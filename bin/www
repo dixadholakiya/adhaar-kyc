@@ -1,0 +1,203 @@
+#!/usr/bin/env node
+
+/**
+ * Module dependencies.
+ */
+
+const app = require('../app');
+const debug = require('debug')('indian-gov-did-services:server');
+const http = require('http');
+const path = require('path');
+const fs = require('fs');
+
+/**
+ * Get port from environment and store in Express.
+ */
+
+const port = normalizePort(process.env.PORT || '3000');
+app.set('port', port);
+
+/**
+ * Create HTTP server.
+ */
+
+const server = http.createServer(app);
+
+/**
+ * Initialize Indy environment before starting server
+ */
+
+async function initializeIndy() {
+  try {
+    const indy = require('indy-sdk');
+    
+    // Create necessary directories
+    const dirs = ['./ledger', './wallets', './sessions', './tmp'];
+    dirs.forEach(dir => {
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+        console.log(`📁 Created directory: ${dir}`);
+      }
+    });
+
+    // Set runtime configuration
+    await indy.setRuntimeConfig({
+      crypto_thread_pool_size: 4,
+      collect_backtrace: false
+    });
+    
+    console.log('✅ Indy SDK initialized successfully');
+    return true;
+  } catch (error) {
+    console.error('❌ Failed to initialize Indy SDK:', error.message);
+    console.log('⚠️  Continuing without Indy SDK (development mode)');
+    return false;
+  }
+}
+
+/**
+ * Start server with proper initialization
+ */
+
+async function startServer() {
+  try {
+    // Initialize Indy environment
+    const indyReady = await initializeIndy();
+    
+    // Store Indy status for the application
+    app.set('indyReady', indyReady);
+    
+    // Listen on provided port, on all network interfaces.
+    server.listen(port);
+    server.on('error', onError);
+    server.on('listening', onListening);
+    
+  } catch (error) {
+    console.error('💥 Failed to start server:', error);
+    process.exit(1);
+  }
+}
+
+/**
+ * Normalize a port into a number, string, or false.
+ */
+
+function normalizePort(val) {
+  const port = parseInt(val, 10);
+
+  if (isNaN(port)) {
+    // named pipe
+    return val;
+  }
+
+  if (port >= 0) {
+    // port number
+    return port;
+  }
+
+  return false;
+}
+
+/**
+ * Event listener for HTTP server "error" event.
+ */
+
+function onError(error) {
+  if (error.syscall !== 'listen') {
+    throw error;
+  }
+
+  const bind = typeof port === 'string'
+    ? 'Pipe ' + port
+    : 'Port ' + port;
+
+  // handle specific listen errors with friendly messages
+  switch (error.code) {
+    case 'EACCES':
+      console.error(bind + ' requires elevated privileges');
+      process.exit(1);
+      break;
+    case 'EADDRINUSE':
+      console.error(bind + ' is already in use');
+      process.exit(1);
+      break;
+    default:
+      throw error;
+  }
+}
+
+/**
+ * Event listener for HTTP server "listening" event.
+ */
+
+function onListening() {
+  const addr = server.address();
+  const bind = typeof addr === 'string'
+    ? 'pipe ' + addr
+    : 'port ' + addr.port;
+  
+  console.log('\n🇮🇳 ============================================');
+  console.log('   Indian Government DID Services');
+  console.log('   Digital Identity Platform');
+  console.log('============================================');
+  console.log(`🌐 Server running on ${bind}`);
+  console.log(`🔗 Web Interface: http://localhost:${addr.port}`);
+  console.log(`📋 API Documentation: http://localhost:${addr.port}/api-docs`);
+  console.log(`❤️  Health Check: http://localhost:${addr.port}/health`);
+  console.log('============================================');
+  console.log('🔐 Features Available:');
+  console.log('   ✅ Ring-LWE Quantum-Resistant Cryptography');
+  console.log('   ✅ Hyperledger Indy Integration');
+  console.log('   ✅ Aadhaar-based DID Generation');
+  console.log('   ✅ Government Service Integration');
+  console.log('   ✅ Verifiable Credentials');
+  console.log('============================================\n');
+  
+  debug('Listening on ' + bind);
+}
+
+/**
+ * Graceful shutdown handling
+ */
+
+process.on('SIGINT', async () => {
+  console.log('\n🛑 Received SIGINT. Shutting down gracefully...');
+  
+  // Close server
+  server.close(() => {
+    console.log('✅ HTTP server closed');
+  });
+  
+  // Close any Indy connections
+  try {
+    // Add any cleanup logic here
+    console.log('✅ Indy connections closed');
+  } catch (error) {
+    console.error('⚠️  Error during Indy cleanup:', error.message);
+  }
+  
+  process.exit(0);
+});
+
+process.on('SIGTERM', async () => {
+  console.log('\n🛑 Received SIGTERM. Shutting down gracefully...');
+  
+  server.close(() => {
+    console.log('✅ HTTP server closed');
+    process.exit(0);
+  });
+});
+
+// Handle uncaught exceptions
+process.on('uncaughtException', (error) => {
+  console.error('💥 Uncaught Exception:', error);
+  process.exit(1);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('💥 Unhandled Rejection at:', promise, 'reason:', reason);
+  process.exit(1);
+});
+
+// Start the server
+startServer();

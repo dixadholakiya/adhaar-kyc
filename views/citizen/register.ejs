@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="branding">
+      <div>
+        <h1>Citizen Registration</h1>
+        <p>Create your quantum-resistant digital identity</p>
+      </div>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/citizen" class="active">Citizen</a>
+      <a href="/government">Government</a>
+      <a href="/credentials">Credentials</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h3>🆔 Register Your DID</h3>
+      <form id="register-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="e.g., Alice Garcia" required />
+        </div>
+        <div class="form-group">
+          <label for="aadhaar">Aadhaar Number</label>
+          <input type="text" id="aadhaar" name="aadhaarNumber" placeholder="12-digit Aadhaar" minlength="12" maxlength="12" required />
+        </div>
+        <div class="form-group">
+          <label for="birthDate">Date of Birth</label>
+          <input type="date" id="birthDate" name="birthDate" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="phoneNumber">Phone Number</label>
+          <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+91-XXXXXXXXXX" />
+        </div>
+        <button type="submit" class="button">Generate DID</button>
+      </form>
+    </section>
+
+    <section id="result" class="card" style="display:none">
+      <h3>✅ DID Created Successfully</h3>
+      <pre id="result-json"></pre>
+      <div style="margin-top: 1rem;">
+        <a class="button" href="/">Go to Home</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('register-form');
+    const result = document.getElementById('result');
+    const resultJson = document.getElementById('result-json');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      const res = await fetch('/did/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json();
+      resultJson.textContent = JSON.stringify(json, null, 2);
+      result.style.display = 'block';
+      window.scrollTo({ top: result.offsetTop, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,108 @@
+version: "3.9"
+
+services:
+  # IPFS Node for decentralized storage
+  ipfs:
+    image: ipfs/go-ipfs:latest
+    container_name: ipfs-node
+    ports:
+      - "4001:4001"     # P2P port
+      - "5001:5001"     # API port
+      - "8080:8080"     # Gateway port
+    volumes:
+      - ipfs_data:/data/ipfs
+    environment:
+      - IPFS_PROFILE=server
+    command: |
+      sh -c '
+        ipfs config --json API.HTTPHeaders.Access-Control-Allow-Origin "[\"*\"]"
+        ipfs config --json API.HTTPHeaders.Access-Control-Allow-Methods "[\"GET\", \"POST\"]"
+        ipfs config --json API.HTTPHeaders.Access-Control-Allow-Headers "[\"Authorization\"]"
+        ipfs daemon --migrate=true
+      '
+
+  citizen-api:
+    build:
+      context: ./citizen-portal
+      dockerfile: backend/Dockerfile
+    container_name: citizen-api
+    environment:
+      - NODE_ENV=production
+      - PORT=8081
+      - IPFS_HOST=ipfs
+      - IPFS_PORT=5001
+      - INDY_POOL_NAME=sandbox
+      - INDY_GENESIS_PATH=/data/indy/pool_genesis.txn
+      - INDY_WALLET_NAME=citizen_wallet
+      - INDY_WALLET_KEY=citizen_wallet_key_123
+      - GOV_API_URL=http://government-api:8082
+    volumes:
+      - citizen_wallet:/data/wallet
+      - indy_client_keys:/data/indy
+      - ./shared:/app/shared
+    ports:
+      - "8081:8081"
+    depends_on:
+      - ipfs
+      - indy-ledger
+
+  citizen-frontend:
+    build:
+      context: ./citizen-portal/frontend
+      dockerfile: Dockerfile
+    container_name: citizen-frontend
+    environment:
+      - NODE_ENV=production
+      - PORT=3005
+      - API_BASE=http://citizen-api:8081
+    ports:
+      - "3005:3005"
+    depends_on:
+      - citizen-api
+
+  government-api:
+    build:
+      context: ./government-portal
+      dockerfile: backend/Dockerfile
+    container_name: government-api
+    environment:
+      - NODE_ENV=production
+      - PORT=8082
+      - IPFS_HOST=ipfs
+      - IPFS_PORT=5001
+      - INDY_POOL_NAME=sandbox
+      - INDY_GENESIS_PATH=/data/indy/pool_genesis.txn
+      - INDY_WALLET_NAME=government_wallet
+      - INDY_WALLET_KEY=government_wallet_key_123
+      - CITIZEN_API_URL=http://citizen-api:8081
+    volumes:
+      - indy_gov_keys:/data/indy
+      - ./shared:/app/shared
+    ports:
+      - "8082:8082"
+    depends_on:
+      - ipfs
+      - indy-ledger
+      - citizen-api
+
+
+  # Indy ledger network (von-network)
+  indy-ledger:
+    image: bcgovimages/von-image:py36-1.16-1
+    container_name: indy-ledger
+    environment:
+      - LEDGER_SEED=mygov000000000000000000000000000
+      - POOL_NAME=sandbox
+    ports:
+      - "9000:9000"   # web
+      - "9701-9708:9701-9708"  # node ports
+    volumes:
+      - indy_ledger_data:/home/indy
+
+volumes:
+  ipfs_data: {}
+  citizen_wallet: {}
+  indy_client_keys: {}
+  indy_gov_keys: {}
+  indy_ledger_data: {}
+

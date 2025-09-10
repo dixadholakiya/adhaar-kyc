@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="branding">
+      <img src="/images/india-emblem.png" alt="India Emblem" class="emblem" />
+      <div>
+        <h1>Digital India - DID Services</h1>
+        <p>Secure Digital Identity for Citizens</p>
+      </div>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/citizen">Citizen</a>
+      <a href="/government">Government</a>
+      <a href="/credentials">Credentials</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Ring-LWE Quantum-Resistant DID Platform</h2>
+      <p>Built on Hyperledger Indy, compliant with W3C DID and VC standards</p>
+    </section>
+
+    <section class="actions">
+      <div class="card">
+        <h3>Create Your DID</h3>
+        <p>Generate a secure, quantum-resistant DID using your Aadhaar.</p>
+        <a class="button" href="/citizen/register">Register</a>
+      </div>
+      <div class="card">
+        <h3>Government Services</h3>
+        <p>Access digital services from the Government of India.</p>
+        <a class="button" href="/citizen/services">Explore Services</a>
+      </div>
+      <div class="card">
+        <h3>Verifiable Credentials</h3>
+        <p>Request and verify official credentials.</p>
+        <a class="button" href="/credentials">Go to Credentials</a>
+      </div>
+    </section>
+
+    <% if (currentDID) { %>
+    <section class="current-did">
+      <h3>Currently Logged In</h3>
+      <p><strong>DID:</strong> <%= currentDID.did %></p>
+      <form method="POST" action="/logout">
+        <button class="button danger" type="submit">Logout</button>
+      </form>
+    </section>
+    <% } %>
+  </main>
+
+  <footer>
+    <p>&copy; <%= new Date().getFullYear() %> Government of India - Digital Identity Division</p>
+  </footer>
+</body>
+</html>
+
